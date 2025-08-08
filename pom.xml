@@ -1,17 +1,17 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.smartx.tower</groupId>
+    <groupId>cn.hackyo</groupId>
     <artifactId>cloudtower-java-sdk</artifactId>
     <packaging>jar</packaging>
     <name>cloudtower-java-sdk</name>
     <version>2.19.0</version>
-    <url>https://github.com/openapitools/openapi-generator</url>
+    <url>https://github.com/hackyoMa/cloudtower-java-sdk</url>
     <description>cloudtower Java SDK based on openapi generator</description>
     <scm>
-        <connection>scm:git:git@github.com:smartxworks/cloudtower-java-sdk.git</connection>
-        <developerConnection>scm:git:git@github.com:smartxworks/cloudtower-java-sdk.git</developerConnection>
-        <url>https://github.com/smartxworks/cloudtower-java-sdk</url>
+        <connection>scm:git:git@github.com:hackyoMa/cloudtower-java-sdk.git</connection>
+        <developerConnection>scm:git:git@github.com:hackyoMa/cloudtower-java-sdk.git</developerConnection>
+        <url>https://github.com/hackyoMa/cloudtower-java-sdk</url>
     </scm>
 
     <licenses>
@@ -24,10 +24,8 @@
 
     <developers>
         <developer>
-            <name>cloud developer</name>
-            <email>info@smartx.com</email>
-            <organization>SmartX Inc.</organization>
-            <organizationUrl>http://openapitools.org</organizationUrl>
+            <name>hackyo</name>
+            <email>137120918@qq.com</email>
         </developer>
     </developers>
 
@@ -224,15 +222,31 @@
         </plugins>
     </build>
 
+    <distributionManagement>
+        <repository>
+            <id>sonatype-nexus-staging</id>
+            <name>Nexus Release Repository</name>
+            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+        </repository>
+        <snapshotRepository>
+            <id>sonatype-nexus-snapshots</id>
+            <name>Sonatype Nexus Snapshots</name>
+            <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
     <profiles>
         <profile>
-            <id>sign-artifacts</id>
+            <id>release</id>
+            <properties>
+                <gpg.passphrase>${env.GPG_PASSPHRASE}</gpg.passphrase>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>3.0.1</version>
+                        <version>3.2.8</version>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
@@ -242,6 +256,25 @@
                                 </goals>
                             </execution>
                         </executions>
+                        <configuration>
+                            <gpgArguments>
+                                <arg>--pinentry-mode</arg>
+                                <arg>loopback</arg>
+                                <arg>--batch</arg>
+                                <arg>--yes</arg>
+                            </gpgArguments>
+                            <useAgent>true</useAgent>
+                            <passphrase>${gpg.passphrase}</passphrase>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.8.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>sonatype-nexus-staging</publishingServerId>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>
